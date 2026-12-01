@@ -1,11 +1,11 @@
 {
-  "version": "0.3.0",
-  "package": "https://aiframe.it/inframe/inframe-0.3.0.zip",
-  "sha256": "bc44fd0ba7ba199061563cd77b7382e55444898dcb43747863dadc77ea59b0b2",
+  "version": "0.3.1",
+  "package": "https://aiframe.it/inframe/inframe-0.3.1.zip",
+  "sha256": "810ebcbb8accf3d6750fe328243c7da2e1863af7e3bf983ad1197f14b3cdd8e1",
   "requires": "7.0",
   "requires_php": "8.3",
   "tested": "7.1",
-  "released": "2026-11-26",
-  "changelog": "Changed: version numbers now contain only digits and periods, as WordPress.org requires. Sites running 0.2.0-beta.27 receive 0.3.0 as a normal update, with data and settings kept.\nNo changes to how the plugin works, to its data or to its settings.",
-  "signature": "cac7f19999da68b8ae224840f0fa7a7fe5577c6b61eaeb2e22fe3c7f06cf1f50202b57430824ccf1885e9f1aee4ad39cc0ee2ea72ba62a3c9cf00e320df0610c"
+  "released": "2026-12-01",
+  "changelog": "Changed: the plugin is now named LeadFrame, with text domain leadframe. Options, database tables, data and settings are unchanged.\nFixed: activation no longer records the database as installed when a table could not be created. The plugin tries again on every admin page load and names the missing tables in an admin notice.",
+  "signature": "47cfc885b3777c8735510baa6be1b355bbad0eb24d491ab27227516d6a4e7a065ac33010304e7e4dc09e040e2400ecd278c48407c46697b31b8c7a3d81a4a409"
 }
