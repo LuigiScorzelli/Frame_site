@@ -18,7 +18,7 @@ export const CATEGORIE = {
 export type Categoria = keyof typeof CATEGORIE;
 
 /** Closing call to action of an article: only one per article (editorial line, AV24). */
-export const CTA_ARTICOLO = ["checkup", "installa", "nessuna"] as const;
+export const CTA_ARTICOLO = ["checkup", "installa", "prenota", "nessuna"] as const;
 export type CtaArticolo = (typeof CTA_ARTICOLO)[number];
 
 export interface FrontmatterArticolo {
@@ -34,6 +34,10 @@ export interface FrontmatterArticolo {
   autore?: SlugAutore;
   /** Default "installa", the closing block every article had before 11/11/2026. */
   cta: CtaArticolo;
+  /** Series label shown above the title and on the social image, e.g. "La domanda della settimana". */
+  serie?: string;
+  /** Words of the title drawn in lime on the social image (one accent only); must appear in the title. */
+  evidenza?: string;
 }
 
 export interface Articolo extends FrontmatterArticolo {
@@ -71,6 +75,9 @@ function leggiFile(file: string): Articolo {
   if (data.bozza !== undefined && typeof data.bozza !== "boolean") errori.push("bozza");
   if (data.autore !== undefined && !(typeof data.autore === "string" && data.autore in AUTORI)) errori.push("autore");
   if (data.cta !== undefined && !CTA_ARTICOLO.includes(data.cta)) errori.push(`cta (${CTA_ARTICOLO.join(" | ")})`);
+  if (data.serie !== undefined && !(typeof data.serie === "string" && data.serie.trim())) errori.push("serie");
+  if (data.evidenza !== undefined && !(typeof data.evidenza === "string" && typeof data.titolo === "string" && data.titolo.includes(data.evidenza)))
+    errori.push("evidenza (deve essere una parte del titolo)");
 
   // A broken article must fail the build, not ship half-rendered.
   if (errori.length) throw new Error(`content/articoli/${file}: frontmatter non valido (${errori.join(", ")})`);
@@ -86,6 +93,8 @@ function leggiFile(file: string): Articolo {
     bozza: data.bozza ?? false,
     autore: data.autore as SlugAutore | undefined,
     cta: (data.cta as CtaArticolo | undefined) ?? "installa",
+    serie: data.serie,
+    evidenza: data.evidenza,
     corpo: content,
   };
 }

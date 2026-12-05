@@ -47,7 +47,19 @@ function tagliaTitolo(titolo: string): number {
   return 54;
 }
 
-export async function immagineSocial({ etichetta, titolo }: { etichetta: string; titolo: string }) {
+/** Title split into words; the words of `evidenza` (a part of the title) are flagged for the accent colour. */
+function paroleTitolo(titolo: string, evidenza?: string): { parola: string; accento: boolean }[] {
+  const i = evidenza ? titolo.indexOf(evidenza) : -1;
+  if (!evidenza || i < 0) return titolo.split(" ").map((parola) => ({ parola, accento: false }));
+  const parti = [
+    { testo: titolo.slice(0, i), accento: false },
+    { testo: evidenza, accento: true },
+    { testo: titolo.slice(i + evidenza.length), accento: false },
+  ];
+  return parti.flatMap((p) => p.testo.split(" ").filter(Boolean).map((parola) => ({ parola, accento: p.accento })));
+}
+
+export async function immagineSocial({ etichetta, titolo, evidenza }: { etichetta: string; titolo: string; evidenza?: string }) {
   const testoDisplay = `${LOGO_TEXT}${titolo}`;
   const testoLabel = `${etichetta.toUpperCase()}${DOMINIO}`;
   const [display, label] = await Promise.all([
@@ -107,7 +119,8 @@ export async function immagineSocial({ etichetta, titolo }: { etichetta: string;
               fontSize: 22,
               fontWeight: 600,
               letterSpacing: 4,
-              color: ACCENT,
+              // With `evidenza` the highlighted words are the only lime element (style guide, schema S1).
+              color: evidenza ? TEXT_1 : ACCENT,
             }}
           >
             {etichetta.toUpperCase()}
@@ -115,6 +128,8 @@ export async function immagineSocial({ etichetta, titolo }: { etichetta: string;
           <div
             style={{
               display: "flex",
+              flexWrap: "wrap",
+              columnGap: "0.25em",
               marginTop: 24,
               maxWidth: 1000,
               fontFamily: "Display",
@@ -125,11 +140,16 @@ export async function immagineSocial({ etichetta, titolo }: { etichetta: string;
               color: TEXT_0,
             }}
           >
-            {titolo}
+            {/* One span per word, so the title still wraps and `evidenza` can take the accent colour. */}
+            {paroleTitolo(titolo, evidenza).map(({ parola, accento }, i) => (
+              <span key={i} style={{ color: accento ? ACCENT : TEXT_0 }}>
+                {parola}
+              </span>
+            ))}
           </div>
         </div>
 
-        <div style={{ display: "flex", width: 120, height: 6, borderRadius: 3, backgroundColor: ACCENT }} />
+        <div style={{ display: "flex", width: 120, height: 6, borderRadius: 3, backgroundColor: evidenza ? "transparent" : ACCENT }} />
       </div>
     ),
     { ...OG_SIZE, fonts },

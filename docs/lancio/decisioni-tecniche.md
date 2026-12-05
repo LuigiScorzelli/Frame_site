@@ -323,3 +323,19 @@ Tolte le parole "beta" che non valgono più (le versioni sono senza "beta" dalla
 **Da sapere:** chi installa da WordPress.org non lascia l'email. Le iscrizioni con `FONTE=beta` si fermano; la sequenza della voce 2.4 parte dalle iscrizioni sul sito.
 
 **Da fare per Luigi, dopo il caricamento SVN:** impostare `NEXT_PUBLIC_WPORG_URL=https://wordpress.org/plugins/<slug>/` su Vercel (Production; anche Preview per provarlo) e rifare il deploy, perché la variabile entra nella build.
+
+## 2026-12-05 · Settimana 4: articolo sulle chiusure per le feste e strumento senza email (voce 2.1)
+
+**Decisione di Luigi (5/12):** la voce 2.1 del piano ("checklist dopo email") è sostituita dal pacchetto della settimana 4 del Company Brain (`workspace/lavori/2026-12-03-revisione-strategia-contenuti/marketing-settimana4-contenuti.md`, esito OK della revisione al giro 2; voci 387 e 404: lo strumento gratuito si scarica senza email). Task di Notion: TASK-352.
+
+**Come:**
+- `content/articoli/messaggio-automatico-ferie.mdx`: testo della sez. 2 del pacchetto, data 9/12 (uscita proposta), CTA `prenota`. Tolte la riga "[CTA] Prenota 30 minuti" (la disegna la pagina) e la firma (la pagina mostra già autore e ruolo).
+- Strumento: `public/risorse/prima-di-chiudere-per-le-feste.pdf`, due pagine A4 su fondo chiaro (checklist con caselle; i cinque messaggi). Sorgente in `docs/risorse/prima-di-chiudere-per-le-feste.html`, con il comando per rigenerarlo. Il pacchetto parlava di "una pagina": con otto punti e cinque messaggi leggibili ne servono due.
+- Evento unico `download_strumento` con la proprietà `strumento` (voce 397): sostituisce `download_risorsa` (il file Excel dell'articolo 1 diventa `strumento=percorso-richieste`) e `download_checklist`, mai usato. I conteggi vecchi di `download_risorsa` restano sotto il nome vecchio.
+- Frontmatter nuovo, facoltativo: `serie` (etichetta sopra il titolo e nell'immagine social, qui "La domanda della settimana") ed `evidenza` (parole del titolo in lime nell'immagine social, qui "chi risponde"; la build si ferma se non sono nel titolo). CTA nuova `prenota`: blocco "Ne parliamo in 30 minuti?" verso `/contatti`, evento `click_prenota`.
+
+**Immagine (voce 402):** il template S1 sulla VPS non c'è; vale la riserva del pacchetto (sez. 5): l'immagine di anteprima che il sito genera già, con l'etichetta della serie e "chi risponde" in lime. Rispetto a S1 restano il logo in alto e i fondi sfumati del template del sito. La approva Luigi nella PR.
+
+**Non fatto qui:** il passaggio delle statistiche a PostHog (voce 405): serve prima il progetto PostHog e la sua chiave. L'evento parte oggi verso Vercel Analytics e Umami, come gli altri.
+
+**Da sapere:** il blog non ha commenti; la chiusura della serie ("Scrivila nei commenti o in un messaggio alla pagina") resta come approvata.

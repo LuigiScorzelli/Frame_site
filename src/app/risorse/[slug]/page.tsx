@@ -84,6 +84,9 @@ export default async function ArticoloPage({ params }: PageProps) {
             {articolo.bozza && <span className="ml-2 border border-amber px-2 py-0.5 text-amber">BOZZA</span>}
           </div>
 
+          {articolo.serie && (
+            <p className="mb-4 font-label text-[13px] font-bold tracking-[2px] text-text-1">{articolo.serie.toUpperCase()}</p>
+          )}
           <h1 className="animate-[fadeIn_0.6s_ease_both] text-4xl font-display font-extrabold leading-[1.05] tracking-[-1px] text-text-0 lg:text-[56px] lg:tracking-[-1.5px]">
             {articolo.titolo}
           </h1>
@@ -139,6 +142,22 @@ export default async function ArticoloPage({ params }: PageProps) {
                 className="mt-6"
               >
                 FAI IL CHECK-UP &rarr;
+              </CtaButton>
+            </div>
+          )}
+
+          {articolo.cta === "prenota" && (
+            <div className="mt-16 border border-accent-border bg-bg-1 p-8">
+              <p className="text-xl font-bold text-text-0">Ne parliamo in 30 minuti?</p>
+              <p className="mt-2 text-[15px] text-text-1">Raccontaci come arrivano oggi le richieste: vediamo insieme se c&apos;è qualcosa da automatizzare.</p>
+              <CtaButton
+                href="/contatti"
+                variant="gradient"
+                evento="click_prenota"
+                props={{ pagina: "articolo", posizione: "chiusura" }}
+                className="mt-6"
+              >
+                PRENOTA 30 MINUTI &rarr;
               </CtaButton>
             </div>
           )}

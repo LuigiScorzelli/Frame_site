@@ -12,8 +12,7 @@ export type Evento =
   | "click_prenota"
   | "click_checkup"
   | "click_account"
-  | "download_checklist"
-  | "download_risorsa"
+  | "download_strumento"
   | "click_candidatura"
   | "candidatura_ok";
 
@@ -22,6 +21,8 @@ export type ProprietaEvento = {
   pagina?: string;
   posizione?: "hero" | "chiusura" | "menu" | "footer" | "pagina" | "widget";
   fonte?: "newsletter" | "checkup" | "beta";
+  /** Which free tool was downloaded with download_strumento (queue item 397): a short fixed slug. */
+  strumento?: string;
 };
 
 declare global {
