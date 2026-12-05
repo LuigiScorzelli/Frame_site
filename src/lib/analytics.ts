@@ -13,13 +13,15 @@ export type Evento =
   | "click_checkup"
   | "click_account"
   | "download_strumento"
+  | "click_avvio"
   | "click_candidatura"
   | "candidatura_ok";
 
 /** Allowed properties only. Never put emails or visitor URLs here. */
 export type ProprietaEvento = {
   pagina?: string;
-  posizione?: "hero" | "chiusura" | "menu" | "footer" | "pagina" | "widget";
+  /** "riserva": the fallback link shown when an automatic download did not start. */
+  posizione?: "hero" | "chiusura" | "menu" | "footer" | "pagina" | "widget" | "riserva";
   fonte?: "newsletter" | "checkup" | "beta";
   /** Which free tool was downloaded with download_strumento (queue item 397): a short fixed slug. */
   strumento?: string;

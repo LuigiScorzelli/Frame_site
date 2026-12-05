@@ -79,7 +79,14 @@ export default function InteresseForm({
       return (
         <p className="text-sm text-accent" role="status">
           Download avviato. Se non parte,{" "}
-          <a href={download} className="underline hover:text-text-0">scarica da qui</a>. Controlla la posta per
+          <a
+            href={download}
+            onClick={() => traccia("download_beta", { pagina, posizione: "riserva", fonte })}
+            className="underline hover:text-text-0"
+          >
+            scarica da qui
+          </a>
+          . Controlla la posta per
           confermare l&apos;iscrizione.
         </p>
       );

@@ -31,8 +31,11 @@ export default function Footer() {
       <div className="mx-auto max-w-[1440px] px-6 py-12 lg:px-14">
         <div className="flex flex-col justify-between gap-12 lg:flex-row">
           <div className="max-w-sm">
-            <Link href="/" aria-label={`${AGENCY_NAME}, home`} className="inline-flex">
-              <Logo className="text-[48px]" />
+            <Link href="/" className="inline-flex">
+              <span aria-hidden="true">
+                <Logo className="text-[48px]" />
+              </span>
+              <span className="sr-only">{AGENCY_NAME}, home</span>
             </Link>
             <p className="mt-3 text-sm text-text-1">
               {AGENCY_NAME} costruisce agenti AI e automazioni per piccole aziende. I dati stanno dove decidete voi.
@@ -45,11 +48,13 @@ export default function Footer() {
                 <a
                   key={c.href}
                   href={c.href}
-                  aria-label={c.label}
                   {...(c.esterno ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   className="flex h-9 w-9 items-center justify-center rounded-lg bg-bg-2 font-label text-[13px] text-text-1 transition-colors hover:bg-bg-1 hover:text-text-0"
                 >
-                  {c.icona}
+                  {/* The initials are decoration; the link is named by the hidden text, not by an aria-label
+                      that would differ from what is on screen (Lighthouse label-content-name-mismatch). */}
+                  <span aria-hidden="true">{c.icona}</span>
+                  <span className="sr-only">{c.label}</span>
                 </a>
               ))}
             </div>

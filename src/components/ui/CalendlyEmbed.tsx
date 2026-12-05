@@ -24,7 +24,7 @@ export default function CalendlyEmbed({ url }: { url: string }) {
         <p className="max-w-xl text-[15px] leading-relaxed text-text-1">
           Il calendario è di Calendly, che usa cookie propri. Lo mostriamo solo se accetti i cookie di
           &quot;Esperienza&quot; nelle preferenze. In alternativa apri Calendly in una nuova scheda o scrivici a{" "}
-          <a href={`mailto:${CONTACT_EMAIL}`} className="text-accent hover:underline">{CONTACT_EMAIL}</a>.
+          <a href={`mailto:${CONTACT_EMAIL}`} className="text-accent underline underline-offset-2 hover:brightness-110">{CONTACT_EMAIL}</a>.
         </p>
         <div className="flex flex-wrap gap-3">
           <button

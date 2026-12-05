@@ -231,8 +231,12 @@ export default function PluginPage() {
           <dl className="grid gap-6 md:grid-cols-2">
             {faq.map((f, i) => (
               <div key={f.domanda} className="border border-border bg-bg-1 p-8">
-                <span className="font-label text-[13px] tracking-[2px] text-accent">{String(i + 1).padStart(2, "0")}</span>
-                <dt className="mt-3 text-lg font-bold text-text-0">{f.domanda}</dt>
+                <dt className="text-lg font-bold text-text-0">
+                  <span aria-hidden="true" className="mb-3 block font-label text-[13px] font-normal tracking-[2px] text-accent">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  {f.domanda}
+                </dt>
                 <dd className="mt-2 text-[15px] leading-relaxed text-text-1">{f.risposta}</dd>
               </div>
             ))}
@@ -293,7 +297,7 @@ export default function PluginPage() {
             >
               INSTALLA GRATIS &rarr;
             </CtaButton>
-            <CtaButton href="#avvio" variant="secondary">
+            <CtaButton href="#avvio" variant="secondary" evento="click_avvio" props={{ pagina: "plugin", posizione: "chiusura" }}>
               PREFERISCI CHE LO FACCIAMO NOI? VEDI L&apos;AVVIO GUIDATO
             </CtaButton>
           </div>
