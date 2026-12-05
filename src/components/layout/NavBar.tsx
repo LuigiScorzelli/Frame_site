@@ -39,8 +39,11 @@ export default function NavBar() {
       scrolled ? "bg-bg-0/80 backdrop-blur-xl border-b border-border shadow-lg shadow-black/20" : "bg-transparent"
     )}>
       <nav aria-label="Menu principale" className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-6 lg:px-14">
-        <Link href="/" aria-label={`${AGENCY_NAME}, home`}>
-          <Logo className="text-2xl" />
+        <Link href="/">
+          <span aria-hidden="true">
+            <Logo className="text-2xl" />
+          </span>
+          <span className="sr-only">{AGENCY_NAME}, home</span>
         </Link>
 
         <div className="hidden items-center gap-8 md:flex">

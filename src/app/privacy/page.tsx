@@ -89,7 +89,7 @@ export default function PrivacyPage() {
           </ul>
           <p className="mt-6 max-w-3xl text-[15px] leading-relaxed text-text-1">
             Per vedere o cancellare i tuoi dati scrivici a{" "}
-            <a href={`mailto:${CONTACT_EMAIL}`} className="text-accent hover:underline">{CONTACT_EMAIL}</a>.
+            <a href={`mailto:${CONTACT_EMAIL}`} className="text-accent underline underline-offset-2 hover:brightness-110">{CONTACT_EMAIL}</a>.
           </p>
         </Section>
 
@@ -107,21 +107,21 @@ export default function PrivacyPage() {
           {POLICY_ATTIVA ? (
             <p className="max-w-3xl text-[15px] leading-relaxed text-text-1">
               L&apos;informativa completa è gestita con iubenda:{" "}
-              <a href={PRIVACY_POLICY_URL} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+              <a href={PRIVACY_POLICY_URL} target="_blank" rel="noopener noreferrer" className="text-accent underline underline-offset-2 hover:brightness-110">
                 privacy policy
               </a>{" "}
               e{" "}
-              <a href={COOKIE_POLICY_URL} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+              <a href={COOKIE_POLICY_URL} target="_blank" rel="noopener noreferrer" className="text-accent underline underline-offset-2 hover:brightness-110">
                 cookie policy
               </a>
               . Per qualsiasi richiesta sui tuoi dati, compreso l&apos;accesso e la cancellazione, scrivici a{" "}
-              <a href={`mailto:${CONTACT_EMAIL}`} className="text-accent hover:underline">{CONTACT_EMAIL}</a>.
+              <a href={`mailto:${CONTACT_EMAIL}`} className="text-accent underline underline-offset-2 hover:brightness-110">{CONTACT_EMAIL}</a>.
             </p>
           ) : (
             <p className="max-w-3xl text-[15px] leading-relaxed text-text-1">
               L&apos;informativa completa è in revisione legale e verrà pubblicata qui. Per qualsiasi richiesta sui tuoi
               dati, compreso l&apos;accesso e la cancellazione, scrivici a{" "}
-              <a href={`mailto:${CONTACT_EMAIL}`} className="text-accent hover:underline">{CONTACT_EMAIL}</a>.
+              <a href={`mailto:${CONTACT_EMAIL}`} className="text-accent underline underline-offset-2 hover:brightness-110">{CONTACT_EMAIL}</a>.
             </p>
           )}
         </Section>

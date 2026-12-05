@@ -122,12 +122,13 @@ evidenza: chi risponde      # opzionale (5/12): parole del titolo in lime nell'i
 export type Evento =
   | "click_installa" | "download_beta" | "checkup_start" | "checkup_done" | "checkup_email"
   | "newsletter_ok" | "click_prova" | "click_prenota" | "click_checkup" | "click_account" | "download_strumento"
-  | "click_candidatura" | "candidatura_ok";
+  | "click_candidatura" | "candidatura_ok" | "click_avvio";
 export function traccia(e: Evento, props?: Record<string, string | number>) { track(e, props); }
 ```
 `click_checkup` (11/11): clic sulla CTA "Fai il check-up" in fondo a un articolo.
 `download_strumento` (5/12, voce 397 del Company Brain): un evento unico per tutti gli strumenti gratuiti scaricabili (fogli, modelli, checklist), con la proprietà `strumento` (`percorso-richieste`, `ferie`). Sostituisce `download_risorsa` e `download_checklist`.
-Proprietà consentite: `pagina`, `posizione` (hero, chiusura, menu, footer, pagina, widget), `fonte`, `strumento`. Mai email o URL del visitatore nelle proprietà.
+`click_avvio` (5/12): clic su "Vedi l'avvio guidato" in fondo a `/plugin`. `download_beta` con `posizione: "riserva"` (5/12): clic sul link "scarica da qui" quando il download automatico non parte; non si somma al download già contato.
+Proprietà consentite: `pagina`, `posizione` (hero, chiusura, menu, footer, pagina, widget, riserva), `fonte`, `strumento`. Mai email o URL del visitatore nelle proprietà.
 
 ## 9. Calcolatore "quanto costa una richiesta persa" (client)
 Input: `richieste_settimana` (default 10), `percentuale_fuori_orario` (default: valore del test dei 30 siti, finché non c'è 40 con etichetta "stima"), `valore_cliente` (default 150 €), `tasso_chiusura` (default 30%, modificabile in "avanzate").
