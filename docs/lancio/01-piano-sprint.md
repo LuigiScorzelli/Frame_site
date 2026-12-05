@@ -10,7 +10,7 @@ Ordine di esecuzione. Ogni voce ha un criterio di accettazione: finché non è v
 | A · Offerta agenti | In corso: A.1 e A.2 chiuse, A.3-A.6 in PR; restano la candidatura di prova, il Post Inspector e A.7 (post LinkedIn) |
 | 0 | Chiuso (`esito-sprint-0.md`) |
 | 1 | Chiuse 1.1 e 1.4. Aperte 1.2 (manca l'articolo 2) e 1.5 (repo del plugin). 1.3 spostata, vedi sotto |
-| 2 | Avviata solo la 2.2 (checkout Freemius in sandbox sulle anteprime). Dopo lo Sprint A |
+| 2 | In corso dal 5/12. 2.3 chiusa (plugin accettato da WordPress.org). 2.2 avviata (checkout Freemius in sandbox sulle anteprime). Ordine deciso da Luigi il 5/12: passaggio a WordPress.org (3.1), checklist (2.1), sequenza Brevo (2.4), poi Freemius (2.2) |
 | 3 | Non iniziato. Dopo lo Sprint A |
 
 ## Sprint A · dal 20/11 · "Offerta agenti"
@@ -74,13 +74,13 @@ Fuori dallo sprint 0, anche se tenta: check-up automatico, Freemius, pagina part
 | --- | --- | --- |
 | 2.1 | Checklist PDF "sito pronto per le feste" (statico in `public/`), scaricabile dopo email | Download tracciato |
 | 2.2 | **[B Freemius]** Prodotto creato su Freemius: piano gratuito + piano a pagamento con prova 30 giorni; SDK nel plugin su ramo separato; checkout di prova in sandbox; link "Il mio account" nel footer | Acquisto di prova in sandbox va a buon fine; licenza visibile nel pannello del plugin |
-| 2.3 | Richiesta di pubblicazione su WordPress.org inviata (dal repo del plugin) | Email di presa in carico ricevuta |
+| 2.3 | **Chiusa il 5/12:** plugin accettato da WordPress.org. Resta il caricamento del codice nel repository SVN, che fa Luigi dal repo del plugin | Email di presa in carico ricevuta |
 | 2.4 | Sequenza Brevo di onboarding (5 email in 14 giorni) collegata alla fonte `beta`/`install` | La sequenza parte all'iscrizione di prova |
 
 ## Sprint 3 · lancio di LeadFrame, dopo lo Sprint 2 (era dall'8/12)
 | # | Lavoro | Accettazione |
 | --- | --- | --- |
-| 3.1 | `WPORG_URL` valorizzato quando approvato; pulsanti aggiornati da soli | Clic su "Installa" porta a WordPress.org |
+| 3.1 | **Codice pronto il 5/12** (vedi `decisioni-tecniche.md`). Quando la pagina del plugin su WordPress.org è online, Luigi imposta `NEXT_PUBLIC_WPORG_URL` su Vercel (Production) e rifà il deploy | Clic su "Installa" porta a WordPress.org |
 | 3.2 | Checkout Freemius in produzione; `/servizi` con il Piano a pagamento attivabile dal plugin | Primo acquisto reale registrato |
 | 3.3 | Verifica licenza dal backend AI (se il backend è gestito da aiframe) | Chiamata senza licenza valida rifiutata |
 | 3.4 | Pagina `/casi` (gennaio) e pagina partner per agenzie (settimana 11) | Online con il primo caso vero |

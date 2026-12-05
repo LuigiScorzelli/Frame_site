@@ -306,3 +306,20 @@ Con `CALENDLY_URL` valorizzato (dal 9/11 costante in `brand.ts`) la pagina incor
 **Non toccati:** `public/inframe/` (zip e `update.json`), `next.config.ts` e `src/app/api/wpla/download/route.ts`. I plugin installati controllano gli aggiornamenti su `https://aiframe.it/inframe/update.json`: spostare la cartella romperebbe gli aggiornamenti. Le voci storiche di questo file restano con il nome di allora.
 
 **Da fare per Luigi:** nome e slug del prodotto su Freemius (oggi `inFrame` / `inframe`, vedi `freemius.md`), da allineare prima della voce 2.3 di WordPress.org.
+
+## 2026-12-05 · WordPress.org: plugin accettato, sito pronto per il passaggio (voci 2.3 e 3.1)
+
+**Fatto di Luigi (5/12):** il plugin è accettato da WordPress.org; resta da caricare il codice nel repository SVN. Controllo dello stesso giorno: l'API della directory (`api.wordpress.org/plugins/info/1.2/`) risponde "Plugin not found" per `leadframe`, `inframe` e `wpla-lead-assistant`, come succede prima del primo caricamento. Lo slug atteso è `leadframe`, perché WordPress.org chiede che il text domain coincida con lo slug, ma va confermato dalla pagina pubblicata.
+
+**Come:** nessuno slug nel codice. `WPORG_URL` resta letta da `NEXT_PUBLIC_WPORG_URL`; quando è valorizzata, `/plugin`:
+- mostra "Installa da WordPress.org" al posto del modulo email con lo zip, con tre passi per installare dal pannello di WordPress;
+- aggiunge `downloadUrl` al JSON-LD `SoftwareApplication`;
+- punta lì anche il pulsante di chiusura, come già prima.
+
+Tolte le parole "beta" che non valgono più (le versioni sono senza "beta" dalla 0.3.0): `public/llms.txt` e l'articolo `percorso-richiesta-cliente.mdx`. Il ramo con lo zip (`SCARICA LA BETA`, consenso sulla beta) resta com'è finché la variabile è vuota: il testo del consenso non si cambia senza il consulente privacy.
+
+**Non toccati:** `/api/wpla/download`, `public/inframe/` e `public/wpla/`: servono ai plugin già installati, che si aggiornano da `update.json`. Quando WordPress.org distribuisce gli aggiornamenti, va deciso nel repo del plugin quando togliere l'aggiornamento da aiframe.it.
+
+**Da sapere:** chi installa da WordPress.org non lascia l'email. Le iscrizioni con `FONTE=beta` si fermano; la sequenza della voce 2.4 parte dalle iscrizioni sul sito.
+
+**Da fare per Luigi, dopo il caricamento SVN:** impostare `NEXT_PUBLIC_WPORG_URL=https://wordpress.org/plugins/<slug>/` su Vercel (Production; anche Preview per provarlo) e rifare il deploy, perché la variabile entra nella build.
