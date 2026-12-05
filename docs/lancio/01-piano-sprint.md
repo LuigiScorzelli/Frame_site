@@ -72,7 +72,7 @@ Fuori dallo sprint 0, anche se tenta: check-up automatico, Freemius, pagina part
 ## Sprint 2 · dopo lo Sprint A (era 24/11-7/12)
 | # | Lavoro | Accettazione |
 | --- | --- | --- |
-| 2.1 | Checklist PDF "sito pronto per le feste" (statico in `public/`), scaricabile dopo email | Download tracciato |
+| 2.1 | ~~Checklist PDF "sito pronto per le feste" (statico in `public/`), scaricabile dopo email~~ **Sostituita il 5/12** dal pacchetto della settimana 4 del Company Brain (voci 387 e 404): articolo `/risorse/messaggio-automatico-ferie` con checklist di 8 punti e 5 messaggi, file PDF scaricabile **senza email** in `public/risorse/`, evento `download_strumento` con `strumento=ferie` (voce 397) | Download tracciato |
 | 2.2 | **[B Freemius]** Prodotto creato su Freemius: piano gratuito + piano a pagamento con prova 30 giorni; SDK nel plugin su ramo separato; checkout di prova in sandbox; link "Il mio account" nel footer | Acquisto di prova in sandbox va a buon fine; licenza visibile nel pannello del plugin |
 | 2.3 | **Chiusa il 5/12:** plugin accettato da WordPress.org. Resta il caricamento del codice nel repository SVN, che fa Luigi dal repo del plugin | Email di presa in carico ricevuta |
 | 2.4 | Sequenza Brevo di onboarding (5 email in 14 giorni) collegata alla fonte `beta`/`install` | La sequenza parte all'iscrizione di prova |

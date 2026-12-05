@@ -108,7 +108,9 @@ tempoLettura: 7
 cover: /images/articoli/slug.jpg   # opzionale
 bozza: false                # true = non pubblicato in produzione
 autore: luigi-scorzelli     # opzionale (11/11): firma e pagina autore, da AUTORI in src/lib/brand.ts
-cta: checkup                # opzionale (11/11): checkup | installa | nessuna; default installa. Una sola CTA per articolo
+cta: checkup                # opzionale (11/11): checkup | installa | prenota | nessuna; default installa. Una sola CTA per articolo
+serie: La domanda della settimana  # opzionale (5/12): etichetta sopra il titolo e nell'immagine social
+evidenza: chi risponde      # opzionale (5/12): parole del titolo in lime nell'immagine social
 ```
 `src/lib/content.ts`: `getArticoli({categoria?})` ordinati per data, `getArticolo(slug)`, `getCategorie()`. Compilazione con `next-mdx-remote` o `@next/mdx` (scegliere una, documentare). Componenti MDX consentiti: titoli, paragrafi, liste, tabelle, immagini (`next/image`), blocco "Nota" e blocco "CTA installa". Redirect 301 `/blog` → `/risorse`, `/blog/:slug` → `/risorse/:slug` in `next.config.ts`.
 
@@ -119,11 +121,13 @@ cta: checkup                # opzionale (11/11): checkup | installa | nessuna; d
 ```ts
 export type Evento =
   | "click_installa" | "download_beta" | "checkup_start" | "checkup_done" | "checkup_email"
-  | "newsletter_ok" | "click_prova" | "click_prenota" | "click_checkup" | "click_account" | "download_checklist";
+  | "newsletter_ok" | "click_prova" | "click_prenota" | "click_checkup" | "click_account" | "download_strumento"
+  | "click_candidatura" | "candidatura_ok";
 export function traccia(e: Evento, props?: Record<string, string | number>) { track(e, props); }
 ```
 `click_checkup` (11/11): clic sulla CTA "Fai il check-up" in fondo a un articolo.
-Proprietà consentite: `pagina`, `posizione` (hero, chiusura, menu, footer, pagina, widget), `fonte`. Mai email o URL del visitatore nelle proprietà.
+`download_strumento` (5/12, voce 397 del Company Brain): un evento unico per tutti gli strumenti gratuiti scaricabili (fogli, modelli, checklist), con la proprietà `strumento` (`percorso-richieste`, `ferie`). Sostituisce `download_risorsa` e `download_checklist`.
+Proprietà consentite: `pagina`, `posizione` (hero, chiusura, menu, footer, pagina, widget), `fonte`, `strumento`. Mai email o URL del visitatore nelle proprietà.
 
 ## 9. Calcolatore "quanto costa una richiesta persa" (client)
 Input: `richieste_settimana` (default 10), `percentuale_fuori_orario` (default: valore del test dei 30 siti, finché non c'è 40 con etichetta "stima"), `valore_cliente` (default 150 €), `tasso_chiusura` (default 30%, modificabile in "avanzate").

@@ -34,26 +34,36 @@ function CtaInstalla({ pagina = "articolo" }: { pagina?: string }) {
   );
 }
 
-/** Download box for a file in public/ (e.g. href="/risorse/file.xlsx"). */
+/**
+ * Download box for a free tool in public/ (e.g. href="/risorse/file.xlsx"). Every tool sends the
+ * same event, download_strumento, with its own `strumento` slug (queue item 397).
+ */
 function Scarica({
   href,
+  strumento,
   testo = "Scarica il file Excel",
   formato = "XLSX",
+  nota = "GRATUITO",
   pagina = "articolo",
 }: {
   href: string;
+  strumento: string;
   testo?: string;
   formato?: string;
+  /** Shown after the format, e.g. "GRATIS, SENZA EMAIL". */
+  nota?: string;
   pagina?: string;
 }) {
   return (
     <div className="my-8 flex flex-col gap-4 border border-accent-border bg-bg-1 p-6 sm:flex-row sm:items-center sm:justify-between">
-      <p className="font-label text-[13px] font-bold tracking-[2px] text-text-1">FILE {formato.toUpperCase()} · GRATUITO</p>
+      <p className="font-label text-[13px] font-bold tracking-[2px] text-text-1">
+        FILE {formato.toUpperCase()} · {nota.toUpperCase()}
+      </p>
       <TrackedLink
         href={href}
         download
-        evento="download_risorsa"
-        props={{ pagina, posizione: "pagina" }}
+        evento="download_strumento"
+        props={{ pagina, posizione: "pagina", strumento }}
         className="inline-flex items-center justify-center gap-2 bg-accent px-7 py-3.5 font-label text-sm font-bold tracking-wide text-bg-0 transition-all duration-200 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
       >
         {testo.toUpperCase()} &darr;
