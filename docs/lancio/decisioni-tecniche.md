@@ -296,3 +296,13 @@ Con `CALENDLY_URL` valorizzato (dal 9/11 costante in `brand.ts`) la pagina incor
 **Leggere le candidature salvate:** console Upstash, Data Browser, chiavi `candidatura:*`.
 
 **Da fare per Luigi:** aggiornare il servizio Upstash nell'informativa iubenda (oggi dice "al massimo 24 ore"); controllare che Upstash sia attivo su Production in Vercel, altrimenti il modulo risponde 503.
+
+## 2026-12-05 · Nome del plugin: LeadFrame
+
+**Decisione di Luigi (5/12):** il plugin si chiama **LeadFrame**. Il repo del plugin l'ha già rinominato nella versione 0.3.1 (text domain `leadframe`, PR #35 e #36 di questo repo, 1/12); il sito mostrava ancora inFrame.
+
+**Come:** `PLUGIN_NAME = "LeadFrame"` in `src/lib/brand.ts`. Tutte le pagine, l'immagine Open Graph di `/plugin`, l'assistente e i testi del check-up leggono la costante: nessun altro testo del sito conteneva il nome.
+
+**Non toccati:** `public/inframe/` (zip e `update.json`), `next.config.ts` e `src/app/api/wpla/download/route.ts`. I plugin installati controllano gli aggiornamenti su `https://aiframe.it/inframe/update.json`: spostare la cartella romperebbe gli aggiornamenti. Le voci storiche di questo file restano con il nome di allora.
+
+**Da fare per Luigi:** nome e slug del prodotto su Freemius (oggi `inFrame` / `inframe`, vedi `freemius.md`), da allineare prima della voce 2.3 di WordPress.org.

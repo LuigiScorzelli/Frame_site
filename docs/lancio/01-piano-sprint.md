@@ -2,7 +2,7 @@
 
 Ordine di esecuzione. Ogni voce ha un criterio di accettazione: finché non è vero, la voce non è chiusa. Le voci marcate **[B]** sono bloccate da qualcosa che deve fare Luigi (vedi `00-LEGGIMI.md`).
 
-**Piano rivisto il 20/11/2026** (decisione di Luigi, vedi `decisioni-tecniche.md`): l'agenzia vende agenti AI, con la scelta su dove stanno i dati, e apre un'offerta per 5 clienti per raccogliere casi d'uso reali. Lo **Sprint A** qui sotto viene prima di tutto il resto. inFrame resta il prodotto dell'agenzia per chi vuole provare prima di un progetto più complesso: la sua pagina e i suoi sprint non cambiano, ma vengono dopo lo Sprint A.
+**Piano rivisto il 20/11/2026** (decisione di Luigi, vedi `decisioni-tecniche.md`): l'agenzia vende agenti AI, con la scelta su dove stanno i dati, e apre un'offerta per 5 clienti per raccogliere casi d'uso reali. Lo **Sprint A** qui sotto viene prima di tutto il resto. inFrame (dal 5/12 **LeadFrame**) resta il prodotto dell'agenzia per chi vuole provare prima di un progetto più complesso: la sua pagina e i suoi sprint non cambiano, ma vengono dopo lo Sprint A.
 
 ## Stato al 20/11
 | Sprint | Stato |
@@ -65,7 +65,7 @@ Fuori dallo sprint 0, anche se tenta: check-up automatico, Freemius, pagina part
 | --- | --- | --- |
 | 1.1 | **Chiusa** (`decisioni-tecniche.md`, 11/11). Check-up v1: `POST /api/checkup` riceve un URL, scarica la home e la pagina contatti (timeout 8 s, solo http/https, niente IP privati), calcola 5 voci con punteggio 0-100 (specifiche in `02-specifiche.md`), risponde in pagina; con email invia il report HTML via Resend e crea il contatto in Brevo (`FONTE=checkup`) | 10 siti reali analizzati senza errori; punteggio spiegato voce per voce |
 | 1.2 | **Articolo 1 online, manca il 2.** Articoli 1 e 2 pubblicati in MDX (testi dal Company Brain); categorie e pagina `/risorse` con filtri | 2 articoli online |
-| 1.3 | ~~Video 60 s in home~~ Cambiato il 20/11: il video non va in home (la home presenta i servizi dell'agenzia). Se Luigi decide di farlo va in `/plugin`, registrato dopo la rinomina in inFrame, e si lega al lancio (Sprint 3). MP4 muto, caricato al clic | LCP < 2,5 s su mobile in `/plugin` |
+| 1.3 | ~~Video 60 s in home~~ Cambiato il 20/11: il video non va in home (la home presenta i servizi dell'agenzia). Se Luigi decide di farlo va in `/plugin`, registrato con il nome LeadFrame, e si lega al lancio (Sprint 3). MP4 muto, caricato al clic | LCP < 2,5 s su mobile in `/plugin` |
 | 1.4 | **Chiusa il 19/11.** Dati strutturati `Article` e `FAQPage`; Open Graph per ogni pagina | Anteprima LinkedIn corretta |
 | 1.5 | `readme.txt`, 5 screenshot e icona del plugin pronti nel repo del plugin (non in questo) per la richiesta a WordPress.org | Plugin Check 0 errori con il nome definitivo |
 
@@ -77,7 +77,7 @@ Fuori dallo sprint 0, anche se tenta: check-up automatico, Freemius, pagina part
 | 2.3 | Richiesta di pubblicazione su WordPress.org inviata (dal repo del plugin) | Email di presa in carico ricevuta |
 | 2.4 | Sequenza Brevo di onboarding (5 email in 14 giorni) collegata alla fonte `beta`/`install` | La sequenza parte all'iscrizione di prova |
 
-## Sprint 3 · lancio di inFrame, dopo lo Sprint 2 (era dall'8/12)
+## Sprint 3 · lancio di LeadFrame, dopo lo Sprint 2 (era dall'8/12)
 | # | Lavoro | Accettazione |
 | --- | --- | --- |
 | 3.1 | `WPORG_URL` valorizzato quando approvato; pulsanti aggiornati da soli | Clic su "Installa" porta a WordPress.org |
