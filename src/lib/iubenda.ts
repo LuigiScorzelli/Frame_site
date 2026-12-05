@@ -31,9 +31,9 @@ export type Finalita = (typeof FINALITA)[keyof typeof FINALITA];
 export const FINALITA_STATISTICHE: Finalita = FINALITA.misurazione;
 
 /**
- * PostHog, Umami and Vercel Analytics (Luigi, 5/12/2026): only with iubenda configured and "Misurazione"
+ * PostHog, Umami, Vercel Analytics and Speed Insights (Luigi, 5/12/2026): only with iubenda configured and "Misurazione"
  * accepted. Without iubenda (a build without NEXT_PUBLIC_IUBENDA_WIDGET_ID) no statistics start, even though
- * useConsenso() allows everything there. Speed Insights is not covered: it keeps the useConsenso() rule.
+ * useConsenso() allows everything there (it still does for Calendly).
  */
 export function statisticheAttive(iubendaAttivo: boolean, consensoMisurazione: boolean): boolean {
   return iubendaAttivo && consensoMisurazione;
