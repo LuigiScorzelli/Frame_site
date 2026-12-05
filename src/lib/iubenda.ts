@@ -24,7 +24,7 @@ export const FINALITA = {
 export type Finalita = (typeof FINALITA)[keyof typeof FINALITA];
 
 // Which purpose gates what (Luigi, 19/11/2026):
-// - Umami, Vercel Analytics and Speed Insights: cookieless, but loaded only after "Misurazione" consent while
+// - PostHog (5/12/2026, D45), Umami, Vercel Analytics and Speed Insights: cookieless, but loaded only after "Misurazione" consent while
 //   par. 7.2 of the Garante cookie guidelines stays open for cookieless tools.
 // - Calendly: the embed sets third-party cookies (_calendly_session, __cf_bm, _cfuvid; checked 19/11/2026).
 //   iubenda's own vendor list puts Calendly (vendor 1857) under purpose 3 too.

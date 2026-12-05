@@ -122,9 +122,12 @@ evidenza: chi risponde      # opzionale (5/12): parole del titolo in lime nell'i
 export type Evento =
   | "click_installa" | "download_beta" | "checkup_start" | "checkup_done" | "checkup_email"
   | "newsletter_ok" | "click_prova" | "click_prenota" | "click_checkup" | "click_account" | "download_strumento"
-  | "click_candidatura" | "candidatura_ok" | "click_avvio";
-export function traccia(e: Evento, props?: Record<string, string | number>) { track(e, props); }
+  | "click_candidatura" | "candidatura_ok" | "click_avvio" | "contatto_inviato";
+export function traccia(e: Evento, props?: ProprietaEvento) { track(e, props); window.umami?.track(e, props); posthog?.capture(e, props); }
 ```
+Destinazioni (5/12, D45): Vercel Analytics, Umami (finché resta acceso) e PostHog (cookieless, regione UE, `src/lib/posthog.ts`), con lo stesso nome e le stesse proprietà. PostHog e Umami partono solo dopo il consenso "Misurazione" e solo in produzione (o in un'anteprima con `POSTHOG_ANCHE_PREVIEW=1` / `UMAMI_ANCHE_PREVIEW=1`).
+`contatto_inviato` (5/12, voce 250): invio del modulo contatti (`ModuloContatti`) con risposta positiva di `/api/contact`, solo con `pagina: "contatti"`. Il modulo si vede solo se `CALENDLY_URL` non è valido.
+`click_wporg` (voce 250): da aggiungere solo dopo la pubblicazione su WordPress.org, sul pulsante di `/plugin` che porta alla directory.
 `click_checkup` (11/11): clic sulla CTA "Fai il check-up" in fondo a un articolo.
 `download_strumento` (5/12, voce 397 del Company Brain): un evento unico per tutti gli strumenti gratuiti scaricabili (fogli, modelli, checklist), con la proprietà `strumento` (`percorso-richieste`, `ferie`). Sostituisce `download_risorsa` e `download_checklist`.
 `click_avvio` (5/12): clic su "Vedi l'avvio guidato" in fondo a `/plugin`. `download_beta` con `posizione: "riserva"` (5/12): clic sul link "scarica da qui" quando il download automatico non parte; non si somma al download già contato.

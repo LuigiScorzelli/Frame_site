@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 // the Garante cookie guidelines is still open for cookieless tools (D42).
 const sulSito = [
   "Il sito è ospitato da Vercel, che per farlo funzionare tratta l'indirizzo IP e i dati tecnici delle richieste.",
-  "Contiamo le visite e i clic sui pulsanti principali con Umami Cloud (Umami Software Inc.) e con Vercel Analytics, solo se lo accetti nelle preferenze cookie (Misurazione). Non usano cookie e raccolgono dati aggregati, senza identificare chi visita. I dati di Umami sono conservati nella regione UE, ma alcuni sub-responsabili di Umami sono negli Stati Uniti.",
+  "Contiamo le visite e i clic sui pulsanti principali con PostHog, con i dati nella regione UE, e con Vercel Analytics, solo se lo accetti nelle preferenze cookie (Misurazione). Per qualche settimana, mentre controlliamo i dati di PostHog, usiamo anche Umami Cloud (Umami Software Inc.). Questi strumenti non usano cookie e non identificano chi visita: PostHog non crea profili dei visitatori e non registra le sessioni. I dati di Umami sono conservati nella regione UE, ma alcuni sub-responsabili di Umami sono negli Stati Uniti.",
   "Le email che ci lasci vanno in Brevo con doppia conferma.",
   "I moduli passano da Resend.",
   "La candidatura all'offerta per i primi clienti ci arriva per email tramite Resend, con i dati che scrivi nel modulo, e ti mandiamo una email di conferma. Ne teniamo una copia in Upstash per 6 mesi, poi si cancella da sola: la usiamo solo per risponderti. In Brevo entri solo se spunti la casella degli aggiornamenti, e solo dopo la doppia conferma.",

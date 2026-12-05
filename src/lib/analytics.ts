@@ -15,7 +15,8 @@ export type Evento =
   | "download_strumento"
   | "click_avvio"
   | "click_candidatura"
-  | "candidatura_ok";
+  | "candidatura_ok"
+  | "contatto_inviato";
 
 /** Allowed properties only. Never put emails or visitor URLs here. */
 export type ProprietaEvento = {
@@ -34,8 +35,18 @@ declare global {
   }
 }
 
-/** Sends the event to Vercel Analytics and, when its script is loaded, to Umami. */
+type ClientPostHog = { capture: (evento: string, proprieta?: Record<string, unknown>) => unknown };
+
+let posthog: ClientPostHog | null = null;
+
+/** Set by src/components/consenso/PostHog.tsx once PostHog is started after consent; null when consent is withdrawn. */
+export function collegaPostHog(client: ClientPostHog | null) {
+  posthog = client;
+}
+
+/** Sends the event to Vercel Analytics and, when they are loaded, to Umami and PostHog (same name, same properties). */
 export function traccia(evento: Evento, props?: ProprietaEvento) {
   track(evento, props);
   if (typeof window !== "undefined") window.umami?.track(evento, props);
+  posthog?.capture(evento, props);
 }
