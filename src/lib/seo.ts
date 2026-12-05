@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
 import { AGENCY_NAME, SITE_URL } from "@/lib/brand";
-import { OG_SIZE } from "@/lib/og";
-
-
-// Same text as the site image (app/opengraph-image.tsx).
-const ALT_SITO = "Automazioni e assistenti AI per piccole aziende";
+import { OG_SIZE, TITOLO_IMMAGINE_SITO } from "@/lib/og";
 
 type Social = {
   /** Page path, e.g. "/plugin". */
@@ -42,7 +38,7 @@ export function metaSocial({
   const immagine = {
     url: immaginePropria ? `${percorso}/opengraph-image` : "/opengraph-image",
     ...OG_SIZE,
-    alt: immaginePropria ? titolo : ALT_SITO,
+    alt: immaginePropria ? titolo : TITOLO_IMMAGINE_SITO,
   };
   const comune = {
     url: `${SITE_URL}${percorso === "/" ? "" : percorso}`,

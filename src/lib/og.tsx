@@ -6,6 +6,8 @@ import { LOGO_TEXT, SITE_URL } from "@/lib/brand";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_CONTENT_TYPE = "image/png";
+// Title of the site-wide image (app/opengraph-image.tsx), also its alt text in metaSocial().
+export const TITOLO_IMMAGINE_SITO = "Agenti AI per piccole aziende, con i dati dove decidete voi";
 
 const BG_0 = "#0B1120";
 const ACCENT = "#BFFF00";
