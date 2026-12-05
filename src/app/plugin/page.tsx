@@ -41,9 +41,16 @@ const nonFa = [
   "Non decide al posto tuo: i casi dubbi te li passa",
 ];
 
-const installazione = [
+const installazioneZip = [
   "Scarica lo zip",
   "In WordPress vai su Plugin → Aggiungi nuovo → Carica plugin",
+  "Attiva e segui la procedura guidata",
+];
+
+// Shown once NEXT_PUBLIC_WPORG_URL is set (item 3.1): the plugin is installed from the directory.
+const installazioneWpOrg = [
+  "In WordPress vai su Plugin → Aggiungi nuovo",
+  `Cerca "${PLUGIN_NAME}", poi Installa ora`,
   "Attiva e segui la procedura guidata",
 ];
 
@@ -104,6 +111,7 @@ export default function PluginPage() {
           inLanguage: "it",
           url: `${SITE_URL}/plugin`,
           offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+          ...(daWpOrg && { downloadUrl: WPORG_URL }),
           publisher: { "@type": "Organization", name: AGENCY_NAME, url: SITE_URL },
         }}
       />
@@ -128,9 +136,19 @@ export default function PluginPage() {
 
             <div id="installa" className="mt-10 max-w-3xl scroll-mt-24 border border-accent-border bg-bg-1 p-8">
               {daWpOrg ? (
-                <CtaButton href={WPORG_URL} evento="click_installa" props={{ pagina: "plugin", posizione: "pagina" }}>
-                  INSTALLA DA WORDPRESS.ORG &rarr;
-                </CtaButton>
+                <>
+                  <CtaButton href={WPORG_URL} evento="click_installa" props={{ pagina: "plugin", posizione: "pagina" }}>
+                    INSTALLA DA WORDPRESS.ORG &rarr;
+                  </CtaButton>
+                  <ol className="mt-6 space-y-2 text-[15px] text-text-0">
+                    {installazioneWpOrg.map((p, i) => (
+                      <li key={p} className="flex gap-3">
+                        <span className="font-label text-accent">{i + 1}.</span>
+                        {p}
+                      </li>
+                    ))}
+                  </ol>
+                </>
               ) : (
                 <>
                   <p className="mb-4 text-[15px] text-text-0">
@@ -145,7 +163,7 @@ export default function PluginPage() {
                     testoConsenso={`Acconsento a ricevere da ${AGENCY_NAME} email sugli aggiornamenti della beta e consigli per usarla.`}
                   />
                   <ol className="mt-6 space-y-2 text-[15px] text-text-0">
-                    {installazione.map((p, i) => (
+                    {installazioneZip.map((p, i) => (
                       <li key={p} className="flex gap-3">
                         <span className="font-label text-accent">{i + 1}.</span>
                         {p}
