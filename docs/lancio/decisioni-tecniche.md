@@ -151,7 +151,7 @@ Con `CALENDLY_URL` valorizzato (dal 9/11 costante in `brand.ts`) la pagina incor
 
 **Come:**
 - Pannello iubenda (19/11): sito `www.aiframe.it`, site ID 4768416, banner con consenso per finalità, pulsante "Rifiuta", codice di embed `embeds.iubenda.com/widgets/1a005c87-9c76-48e6-8a81-aa8280972fa4.js` (configurazione remota). Policy (cookiePolicyId 42824372) **non pubblicata**: serve una licenza a pagamento, finché manca le URL della policy rispondono 404.
-- `src/lib/iubenda.ts`: `NEXT_PUBLIC_IUBENDA_WIDGET_ID` accende il banner; `NEXT_PUBLIC_IUBENDA_POLICY_ID` accende i link a privacy e cookie policy, da impostare solo dopo la pubblicazione. Senza widget niente banner e tutto si carica come prima.
+- `src/lib/iubenda.ts`: `NEXT_PUBLIC_IUBENDA_WIDGET_ID` accende il banner; `NEXT_PUBLIC_IUBENDA_POLICY_ID` accende i link a privacy e cookie policy, da impostare solo dopo la pubblicazione. Senza widget niente banner e tutto si carica come prima (dal 5/12 tranne PostHog, Umami, Vercel Analytics e Speed Insights: vedi sotto).
 - `src/components/consenso/Iubenda.tsx`: configurazione inline in `<head>` con le sole callback (scrivono la preferenza su `window` e lanciano l'evento `iubenda:consenso`), poi il widget con `next/script` `afterInteractive`. Nel `<head>`, come chiede iubenda, il suo blocco automatico riscrive script e link prima dell'idratazione: React error #418 e pagina ricostruita sul client (provato il 19/11). Dopo l'idratazione l'errore sparisce e il blocco automatico non serve, perché gli script soggetti a consenso li monta React.
 - `src/lib/consenso.ts`: `useConsenso(finalità)` per i componenti React. Il blocco preventivo di iubenda (`type="text/plain"`) non è usato: gli script li monta React dopo il consenso.
 - `src/components/consenso/Statistiche.tsx` sostituisce `<Analytics />`, `<SpeedInsights />` e lo script Umami nel layout. Gli eventi `traccia()` prima del consenso vanno persi, non si accodano.
@@ -339,3 +339,13 @@ Tolte le parole "beta" che non valgono più (le versioni sono senza "beta" dalla
 **Non fatto qui:** il passaggio delle statistiche a PostHog (voce 405): serve prima il progetto PostHog e la sua chiave. L'evento parte oggi verso Vercel Analytics e Umami, come gli altri.
 
 **Da sapere:** il blog non ha commenti; la chiusura della serie ("Scrivila nei commenti o in un messaggio alla pagina") resta come approvata.
+
+## 2026-12-05 · PostHog: decisioni sui punti aperti della PR #42 (D45)
+
+**Decisioni di Luigi (5/12):**
+1. `person_profiles: "never"`: nessun profilo di persona.
+2. Senza iubenda configurato (`NEXT_PUBLIC_IUBENDA_WIDGET_ID` vuota o sbagliata) non parte nessuna statistica: PostHog, Umami, Vercel Analytics e Speed Insights (`statisticheAttive` in `src/lib/iubenda.ts`; Speed Insights deciso da Luigi il 5/12 dopo la prima versione della PR). `useConsenso()` non cambia, quindi Calendly resta come prima.
+3. Dati del dispositivo tolti nel browser con `property_denylist` (`PROPRIETA_DISPOSITIVO`: browser, sistema operativo, dispositivo, schermo e finestra, fuso orario, lingua) e `disable_scroll_properties: true` (scorrimento della pagina precedente). Resta `$raw_user_agent`: senza, PostHog scarta l'evento cookieless (`cookieless_missing_ua`) e lo cancella da solo dopo l'hash (`stripPIIProperties` nel sorgente di PostHog). Restano anche `$host` (altro dato dell'hash), `$session_id` e gli UTM.
+4. Testo di `/privacy` approvato come nella PR.
+5. `click_wporg` fuori da questa PR, dopo la pubblicazione su WordPress.org.
+

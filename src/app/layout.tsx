@@ -5,6 +5,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import AssistenteAI from "@/components/ui/AssistenteAI";
 import Iubenda from "@/components/consenso/Iubenda";
 import Statistiche from "@/components/consenso/Statistiche";
+import { posthogAttivo } from "@/lib/posthog";
 import { AGENCY_NAME, CITY, CONTACT_EMAIL, FOUNDER_URL, SITE_URL } from "@/lib/brand";
 
 const bricolage = Bricolage_Grotesque({
@@ -24,6 +25,17 @@ const umamiAttivo =
   Boolean(UMAMI_WEBSITE_ID) &&
   (process.env.VERCEL_ENV === "production" ||
     (process.env.VERCEL_ENV === "preview" && process.env.UMAMI_ANCHE_PREVIEW === "1"));
+
+// PostHog (cookieless, EU; src/lib/posthog.ts), same rule as Umami: production only, or a preview built with
+// POSTHOG_ANCHE_PREVIEW=1. Read at build time: a new value needs a new deploy.
+const POSTHOG_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY;
+const posthogChiave = posthogAttivo({
+  chiave: POSTHOG_KEY,
+  vercelEnv: process.env.VERCEL_ENV,
+  anchePreview: process.env.POSTHOG_ANCHE_PREVIEW,
+})
+  ? POSTHOG_KEY
+  : undefined;
 
 // Defaults for pages without their own metadata (home og:title, 404): same message as the home page.
 const titoloPredefinito = `${AGENCY_NAME}: agenti AI per piccole aziende`;
@@ -75,7 +87,7 @@ export default function RootLayout({
         />
         {children}
         <AssistenteAI />
-        <Statistiche umamiWebsiteId={umamiAttivo ? UMAMI_WEBSITE_ID : undefined} />
+        <Statistiche umamiWebsiteId={umamiAttivo ? UMAMI_WEBSITE_ID : undefined} posthogChiave={posthogChiave} />
       </body>
     </html>
   );

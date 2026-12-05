@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AGENCY_NAME, CONTACT_EMAIL } from "@/lib/brand";
 import { emailValida } from "@/lib/input";
 import { useTurnstile } from "@/components/ui/Turnstile";
+import { traccia } from "@/lib/analytics";
 
 type Campi = { nome: string; email: string; sito: string; messaggio: string };
 type Errori = Partial<Record<keyof Campi | "consenso", string>>;
@@ -50,6 +51,8 @@ export default function ModuloContatti() {
         body: JSON.stringify({ ...campi, consenso: true, sito_web: sitoWeb, ...(await turnstile.campi()) }),
       });
       if (!res.ok) throw new Error(String(res.status));
+      // No form content in the event: only the fixed page name.
+      traccia("contatto_inviato", { pagina: "contatti" });
       setStato("sent");
       setCampi(VUOTO);
       setConsenso(false);
