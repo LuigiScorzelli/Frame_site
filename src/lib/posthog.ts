@@ -9,6 +9,34 @@ export const POSTHOG_API_HOST = "https://eu.i.posthog.com";
 export const POSTHOG_UI_HOST = "https://eu.posthog.com";
 
 /**
+ * Device properties posthog-js adds to every event, removed with property_denylist (names from posthog-js
+ * 1.457.11, dist/module.js, the event properties builder). Kept on purpose:
+ * - $raw_user_agent: input of the cookieless hash. PostHog drops a cookieless event without it
+ *   ("cookieless_missing_ua") and deletes it after hashing, before storing the event (PostHog/posthog,
+ *   nodejs/src/ingestion/common/cookieless/cookieless-manager.ts, stripPIIProperties).
+ * - $host: also a hash input ("cookieless_missing_host").
+ * - $session_id, $current_url, $pathname, $referrer and the utm_* parameters: needed for the statistics.
+ */
+export const PROPRIETA_DISPOSITIVO = [
+  "$browser",
+  "$browser_version",
+  "$browser_language",
+  "$browser_language_prefix",
+  "$os",
+  "$os_version",
+  "$device",
+  "$device_type",
+  "$webview_app",
+  "$webview_app_version",
+  "$screen_height",
+  "$screen_width",
+  "$viewport_height",
+  "$viewport_width",
+  "$timezone",
+  "$timezone_offset",
+];
+
+/**
  * Only what D45 measures: page views (sent by src/components/consenso/PostHog.tsx on each route) and the
  * traccia() events. No identification, no recordings, no surveys, no autocapture, no extra scripts.
  */
@@ -18,11 +46,15 @@ export const CONFIG_POSTHOG = {
   // No cookies, no local or session storage; PostHog hashes the visitor server-side. The project must have
   // cookieless mode turned on in its settings, otherwise these events are dropped.
   cookieless_mode: "always",
-  // Documented default: anonymous visitors get no person profile. We never call identify() or alias().
-  person_profiles: "identified_only",
+  // No person profiles at all, not even after identify() (which we never call). Luigi, 5/12/2026.
+  person_profiles: "never",
   // Page views are captured by hand on every pathname change, so they stop as soon as consent is withdrawn.
   capture_pageview: false,
   capture_pageleave: false,
+  // No scroll depth of the previous page on page views ($prev_pageview_*scroll*, $prev_pageview_*content*).
+  disable_scroll_properties: true,
+  // Device details the SDK adds to every event (Luigi, 5/12/2026). Removed in the browser, before sending.
+  property_denylist: PROPRIETA_DISPOSITIVO,
   autocapture: false,
   capture_heatmaps: false,
   capture_dead_clicks: false,

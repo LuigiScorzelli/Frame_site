@@ -1,7 +1,7 @@
 // iubenda: consent banner (Privacy Controls and Cookie Solution) and privacy/cookie policy.
 // Both IDs are public (they end up in the page HTML), so they live in NEXT_PUBLIC_* variables.
 // - NEXT_PUBLIC_IUBENDA_WIDGET_ID: the id in the panel's embed code, embeds.iubenda.com/widgets/<id>.js.
-//   Empty: no banner, statistics and Calendly load as before.
+//   Empty: no banner and Calendly loads as before, but no statistics start (statisticheAttive, below).
 // - NEXT_PUBLIC_IUBENDA_POLICY_ID: the policy id (cookiePolicyId). Set it only once the policy is published
 //   on iubenda (paid licence): before that the iubenda policy URLs answer 404.
 
@@ -29,4 +29,13 @@ export type Finalita = (typeof FINALITA)[keyof typeof FINALITA];
 // - Calendly: the embed sets third-party cookies (_calendly_session, __cf_bm, _cfuvid; checked 19/11/2026).
 //   iubenda's own vendor list puts Calendly (vendor 1857) under purpose 3 too.
 export const FINALITA_STATISTICHE: Finalita = FINALITA.misurazione;
+
+/**
+ * PostHog, Umami and Vercel Analytics (Luigi, 5/12/2026): only with iubenda configured and "Misurazione"
+ * accepted. Without iubenda (a build without NEXT_PUBLIC_IUBENDA_WIDGET_ID) no statistics start, even though
+ * useConsenso() allows everything there. Speed Insights is not covered: it keeps the useConsenso() rule.
+ */
+export function statisticheAttive(iubendaAttivo: boolean, consensoMisurazione: boolean): boolean {
+  return iubendaAttivo && consensoMisurazione;
+}
 export const FINALITA_CALENDLY: Finalita = FINALITA.esperienza;
