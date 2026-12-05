@@ -6,7 +6,7 @@ Sprint 2, voce 2.2. Solo **sandbox**: niente checkout pubblico né prezzi reali 
 | Cosa | Valore | Note |
 | --- | --- | --- |
 | Store | `aiframe` (ID 22493) | Rinominato da "luigi's Store" |
-| Prodotto | **inFrame**, plugin WordPress, ID **45583** | Nome deciso da Luigi il 19/11 |
+| Prodotto | **inFrame**, plugin WordPress, ID **45583** | Nome deciso da Luigi il 19/11. **Dal 5/12 il plugin si chiama LeadFrame (text domain `leadframe`): nome e slug del prodotto Freemius sono da allineare nel pannello** |
 | Slug | `inframe` | Libero su WordPress.org il 19/11. Deve coincidere con lo slug su WordPress.org: il plugin oggi è `wpla-lead-assistant` e va rinominato prima della richiesta (voce 2.3) |
 | Public key | `pk_a78e9b84c939a0d11fe8c97198e21` | Pubblica, va nel browser |
 | Secret key | solo nel pannello e in `FREEMIUS_SECRET_KEY` | Mai nel codice, nei log o in chat |

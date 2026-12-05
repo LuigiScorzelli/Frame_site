@@ -42,7 +42,7 @@ Da rimuovere: `src/lib/strapi.ts`, i tipi Strapi in `src/lib/types.ts`, le route
 
 ```ts
 export const AGENCY_NAME = "aiframe";
-export const PLUGIN_NAME = "inFrame"; // costante dal 19/11, niente variabile d'ambiente
+export const PLUGIN_NAME = "LeadFrame"; // costante dal 19/11 (inFrame), LeadFrame dal 5/12, niente variabile d'ambiente
 export const CONTACT_EMAIL = "info@aiframe.it";
 export const CALENDLY_URL = "https://calendly.com/luigi-scorzelli/30min";   // costante, non variabile; vuoto → modulo contatti
 export const WPORG_URL = process.env.NEXT_PUBLIC_WPORG_URL ?? "";         // vuoto → download beta
