@@ -2,6 +2,7 @@ import { campoEmail, emailValida, riga, testo } from "@/lib/input";
 
 // Launch offer for the first 5 clients (docs/lancio/01-piano-sprint.md, item A.4).
 // Decided by Luigi on 2026-11-20: 5 places, standard agents only, applications until 2027-03-31.
+// Decided by Luigi on 2026-12-06: one, two or all three agents; start-up discount 5% with one or two, 20% with all three.
 
 export const OFFERTA = {
   posti: 5,
@@ -10,7 +11,12 @@ export const OFFERTA = {
   ultimoGiornoTesto: "31 marzo 2027",
   /** Set to true when the five places are assigned before the deadline. */
   postiEsauriti: false,
+  /** Discount on the start-up cost only (the monthly fee stays at list price), in percent. */
+  scontoAvvio: { unoODue: 5, tutti: 20 },
 } as const;
+
+/** "5% con uno o due agenti, 20% con tutti e tre": the one sentence used wherever the discount is stated. */
+export const SCONTO_AVVIO_TESTO = `${OFFERTA.scontoAvvio.unoODue}% con uno o due agenti, ${OFFERTA.scontoAvvio.tutti}% con tutti e tre`;
 
 /** Calendar day in Italy for a given instant, as YYYY-MM-DD. */
 function giornoInItalia(istante: Date): string {
@@ -26,6 +32,8 @@ export const AGENTI_OFFERTA = [
   { valore: "preventivi", etichetta: "Preventivi e richieste" },
   { valore: "whatsapp", etichetta: "Assistente WhatsApp" },
   { valore: "email", etichetta: "Smistamento email" },
+  { valore: "due", etichetta: "Due dei tre" },
+  { valore: "tutti", etichetta: "Tutti e tre" },
   { valore: "non-so", etichetta: "Non so ancora" },
 ] as const;
 
@@ -75,7 +83,7 @@ export function validaCandidatura(
   if (nome.length < 2) errori.nome = "Scrivete nome e cognome";
   if (azienda.length < 2) errori.azienda = "Scrivete il nome dell'azienda";
   if (!emailValida(email)) errori.email = "Inserite un'email valida";
-  if (!agente) errori.agente = "Scegliete un agente, oppure \"Non so ancora\"";
+  if (!agente) errori.agente = "Scegliete uno o più agenti, oppure \"Non so ancora\"";
   if (processo.length < 20) errori.processo = "Raccontateci in due righe come gestite oggi queste richieste";
   if (!workspace) errori.workspace = "Scegliete una risposta";
   if (body.consenso !== true) errori.consenso = "Serve il consenso per ricontattarvi";

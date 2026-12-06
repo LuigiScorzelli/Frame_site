@@ -106,7 +106,7 @@ export async function POST(request: Request) {
         <p><strong>Azienda:</strong> ${escapeHtml(c.azienda)}</p>
         <p><strong>Email:</strong> ${escapeHtml(c.email)}</p>
         <p><strong>Sito:</strong> ${escapeHtml(c.sito) || "Non indicato"}</p>
-        <p><strong>Agente:</strong> ${escapeHtml(agente)}</p>
+        <p><strong>Agenti:</strong> ${escapeHtml(agente)}</p>
         <p><strong>Google Workspace:</strong> ${escapeHtml(workspace)}</p>
         <p><strong>Richieste al mese:</strong> ${escapeHtml(c.volume) || "Non indicato"}</p>
         <p><strong>Come le gestiscono oggi:</strong><br>${escapeHtml(c.processo).replace(/\n/g, "<br>")}</p>
@@ -142,7 +142,7 @@ export async function POST(request: Request) {
       subject: "Abbiamo ricevuto la vostra candidatura",
       html: `
         <p>Buongiorno,</p>
-        <p>abbiamo ricevuto la vostra candidatura all'offerta per i primi 5 clienti (agente: ${escapeHtml(agente)}).</p>
+        <p>abbiamo ricevuto la vostra candidatura all'offerta per i primi 5 clienti (agenti: ${escapeHtml(agente)}).</p>
         <p>Vi rispondiamo per email, di solito entro due giorni lavorativi. Se volete aggiungere qualcosa, rispondete a questo messaggio.</p>
         <p>Il team di ${AGENCY_NAME}</p>
       `,

@@ -349,3 +349,10 @@ Tolte le parole "beta" che non valgono più (le versioni sono senza "beta" dalla
 4. Testo di `/privacy` approvato come nella PR.
 5. `click_wporg` fuori da questa PR, dopo la pubblicazione su WordPress.org.
 
+## 2026-12-06 · Offerta per 5 clienti: più agenti per azienda e sconto in pagina
+
+**Decisione di Luigi (6/12):** ogni azienda dell'offerta può prendere uno, due o tutti e tre gli agenti. Sconto sul costo di avvio: **5% con uno o due agenti, 20% con tutti e tre**; il canone resta di listino. Le percentuali si scrivono in `/offerta` (eccezione alla regola 3, "niente prezzi": restano fuori i costi). Superano "un agente per cliente" e "la cifra va solo nella stima scritta" del 20/11.
+
+**Perché:** il post LinkedIn dell'offerta dice "lo sconto sul costo di avvio, più alto se prendi più agenti insieme", e la pagina diceva "uno per azienda".
+
+**Nel codice:** `OFFERTA.scontoAvvio` e `SCONTO_AVVIO_TESTO` in `src/lib/offerta.ts` (un solo punto per le cifre); testi di `/offerta` e della fascia in home; nel modulo la domanda diventa "Quali agenti vi interessano" con le scelte "Due dei tre" e "Tutti e tre" (il campo resta uno solo, così API, archivio in Upstash ed email non cambiano forma). Corretta anche la FAQ sui dati: "in UE" vale per il server in tutte e due le formule, i modelli AI sono in UE solo se l'agente lo gestiamo noi.
