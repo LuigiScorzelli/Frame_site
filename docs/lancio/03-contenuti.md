@@ -168,23 +168,25 @@ Nessuna cifra di prezzo in pagina.
 ---
 
 ## `/offerta`
+**Aggiornato il 6/12/2026 (decisione di Luigi):** ogni azienda può prendere uno, due o tutti e tre gli agenti; sconto sull'avvio del 5% con uno o due agenti e del 20% con tutti e tre, scritto in pagina. Le righe sotto sono già aggiornate; la FAQ sui dati distingue le due formule (i modelli AI della formula "lo ospitate voi" li sceglie il cliente).
+
 **Pagina nuova, testi del 20/11/2026, da approvare (voce A.2).** Indirizzo proposto: `/offerta`. Decisioni di Luigi: massimo 5 clienti, solo agenti standard, sconto sull'avvio (canone pieno), candidature fino al 31/03/2027, niente prezzi in pagina. L'entità dello sconto non è decisa: in pagina "condizioni riservate", la cifra va nella stima scritta. Quando i posti finiscono o la data passa, la pagina dice che le candidature sono chiuse e rimanda a `/servizi`; la voce esce dal menu.
 
 **Titolo SEO**: Cerchiamo 5 aziende per i primi agenti AI | aiframe
-**Descrizione**: Costruiamo un agente AI per cinque piccole aziende a condizioni riservate, in cambio di un caso d'uso pubblicabile. Candidature fino al 31 marzo 2027.
+**Descrizione**: Costruiamo agenti AI per cinque piccole aziende a condizioni riservate, in cambio di un caso d'uso pubblicabile. Candidature fino al 31 marzo 2027.
 
 - Etichetta: 5 POSTI · CANDIDATURE FINO AL 31 MARZO 2027
 - H1: **Volete essere una delle prime 5 aziende?**
-- Sotto: Costruiamo un agente AI per cinque piccole aziende, a condizioni riservate. In cambio vi chiediamo di poter raccontare com'è andata, con i numeri veri.
+- Sotto: Costruiamo agenti AI per cinque piccole aziende, a condizioni riservate. In cambio vi chiediamo di poter raccontare com'è andata, con i numeri veri.
 - Pulsante `Candidati` (→ #candidatura, evento `click_candidatura`, posizione hero).
 
 **Perché lo facciamo** (titolo: Perché cinque, e perché adesso)
 Gli agenti che proponiamo li abbiamo costruiti e provati in demo. Ci mancano i casi reali: aziende vere, con i numeri di prima e di dopo. Preferiamo dirlo che inventare risultati. Per questo apriamo cinque posti a condizioni che dopo non ripeteremo.
 
 **Cosa ricevete** (elenco)
-- Un agente a scelta tra i tre: preventivi e richieste, assistente WhatsApp, smistamento email (→ /servizi per i dettagli).
-- Uno sconto sul costo di avvio, scritto nella stima che vi mandiamo. Il canone mensile resta quello di listino.
-- La formula che preferite: lo gestiamo noi in UE oppure lo ospitate voi.
+- Uno, due o tutti e tre gli agenti: preventivi e richieste, assistente WhatsApp, smistamento email (→ /servizi per i dettagli).
+- Uno sconto sul costo di avvio: 5% con uno o due agenti, 20% con tutti e tre. Il canone mensile resta quello di listino.
+- La formula che preferite: lo gestiamo noi oppure lo ospitate voi, in tutti e due i casi su un server in UE.
 - Una demo funzionante prima della firma. Se non vi convince, non dovete nulla.
 - Nessun vincolo di durata: disdetta con 30 giorni di preavviso.
 
@@ -208,7 +210,7 @@ Riga: Scegliamo aziende di settori diversi e partiamo con una o due alla volta, 
 4. Firmiamo la scheda di progetto, con i punti da verificare e le cose da misurare, e cominciamo.
 
 **Candidatura** (ancora `#candidatura`; modulo verso `POST /api/candidatura`, evento `candidatura_ok`, 5 richieste al minuto per IP)
-Campi: Nome e cognome · Azienda · Email di lavoro · Sito web · Quale agente vi interessa (preventivi e richieste / assistente WhatsApp / smistamento email / non so ancora) · Come gestite oggi queste richieste? (testo libero) · Quante ne ricevete in un mese, più o meno? (facoltativo) · Usate Google Workspace? (sì / no / non so).
+Campi: Nome e cognome · Azienda · Email di lavoro · Sito web · Quali agenti vi interessano (preventivi e richieste / assistente WhatsApp / smistamento email / due dei tre / tutti e tre / non so ancora) · Come gestite oggi queste richieste? (testo libero) · Quante ne ricevete in un mese, più o meno? (facoltativo) · Usate Google Workspace? (sì / no / non so).
 Consenso: "Ho letto l'informativa privacy e acconsento a essere ricontattato da aiframe su questa candidatura." [da far confermare al consulente privacy]
 Seconda casella, facoltativa (aggiunta il 20/11 con il codice): "Voglio ricevere anche le email di aiframe su agenti AI e automazioni (facoltativo, con doppia conferma)." Solo chi la spunta entra in Brevo.
 Pulsante: `Invia la candidatura`.
@@ -216,12 +218,12 @@ Dopo l'invio: "Candidatura ricevuta. Vi rispondiamo per email, di solito entro d
 Errore: "Non siamo riusciti a inviare la candidatura. Riprovate tra poco o scriveteci a info@aiframe.it."
 
 **Domande frequenti**
-- **Quanto costa?** Dipende dall'agente e dalla formula. Lo trovate nella stima scritta, con lo sconto di avvio già indicato.
-- **Dove stanno i nostri dati?** In Unione Europea. Potete farci gestire il server oppure tenerlo voi (→ /servizi#formule).
+- **Quanto costa?** Dipende dagli agenti e dalla formula: lo trovate nella stima scritta. Sconto sul costo di avvio: 5% con uno o due agenti, 20% con tutti e tre.
+- **Dove stanno i nostri dati?** Il server è in Unione Europea in tutte e due le formule. Se lo gestiamo noi, anche i modelli AI elaborano in UE. Se lo ospitate voi, i modelli AI usano la vostra chiave e fornitore e regione li scegliete voi (→ /servizi#formule).
 - **L'agente decide da solo?** No. Legge e prepara: preventivi e bozze li approvate voi, e i casi dubbi arrivano a una persona.
 - **Cosa succede se non siamo soddisfatti?** Prima della firma vedete una demo e potete fermarvi senza pagare nulla. Dopo, il canone si disdice con 30 giorni di preavviso.
 - **Il nostro nome deve comparire per forza?** No. Il caso si può pubblicare in forma anonima.
-- **Possiamo avere più di un agente?** Per i cinque posti ne costruiamo uno per azienda. Gli altri si aggiungono dopo, alle condizioni normali.
+- **Possiamo avere più di un agente?** Sì: potete prenderne uno, due o tutti e tre. Sconto sul costo di avvio: 5% con uno o due agenti, 20% con tutti e tre.
 
 **Stato chiuso** (quando posti o data sono esauriti)
 H1: Le candidature sono chiuse. Sotto: I cinque posti sono assegnati. Gli agenti restano disponibili alle condizioni normali. Pulsante `Vedi i servizi` (→ /servizi).

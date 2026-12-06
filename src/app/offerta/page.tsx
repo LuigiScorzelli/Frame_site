@@ -10,16 +10,17 @@ import { IconaCollegamento, IconaStella } from "@/components/ui/Icone";
 import ModuloCandidatura from "@/components/ui/ModuloCandidatura";
 import JsonLd from "@/components/seo/JsonLd";
 import { AGENCY_NAME } from "@/lib/brand";
-import { OFFERTA, offertaAperta } from "@/lib/offerta";
+import { OFFERTA, SCONTO_AVVIO_TESTO, offertaAperta } from "@/lib/offerta";
 import { metaSocial } from "@/lib/seo";
 
 // Copy: docs/lancio/03-contenuti.md, section /offerta (approved by Luigi on 2026-11-20).
-// No prices: the discount amount goes in the written estimate only.
+// No prices: the costs go in the written estimate only. The start-up discount percentages are shown
+// (Luigi, 2026-12-06): 5% with one or two agents, 20% with all three.
 
 // Re-rendered hourly so the page closes by itself after the last day (see offertaAperta).
 export const revalidate = 3600;
 
-const descrizione = `Costruiamo un agente AI per cinque piccole aziende a condizioni riservate, in cambio di un caso d'uso pubblicabile. Candidature fino al ${OFFERTA.ultimoGiornoTesto}.`;
+const descrizione = `Costruiamo agenti AI per cinque piccole aziende a condizioni riservate, in cambio di un caso d'uso pubblicabile. Candidature fino al ${OFFERTA.ultimoGiornoTesto}.`;
 
 export const metadata: Metadata = {
   title: { absolute: `Cerchiamo 5 aziende per i primi agenti AI | ${AGENCY_NAME}` },
@@ -30,11 +31,11 @@ export const metadata: Metadata = {
 
 const ricevete: React.ReactNode[] = [
   <>
-    Un agente a scelta tra i tre: preventivi e richieste, assistente WhatsApp, smistamento email (
+    Uno, due o tutti e tre gli agenti: preventivi e richieste, assistente WhatsApp, smistamento email (
     <Link href="/servizi#agenti" className="text-accent underline underline-offset-4">i dettagli</Link>).
   </>,
-  "Uno sconto sul costo di avvio, scritto nella stima che vi mandiamo. Il canone mensile resta quello di listino.",
-  "La formula che preferite: lo gestiamo noi in UE oppure lo ospitate voi.",
+  `Uno sconto sul costo di avvio: ${SCONTO_AVVIO_TESTO}. Il canone mensile resta quello di listino.`,
+  "La formula che preferite: lo gestiamo noi oppure lo ospitate voi, in tutti e due i casi su un server in UE.",
   "Una demo funzionante prima della firma. Se non vi convince, non dovete nulla.",
   "Nessun vincolo di durata: disdetta con 30 giorni di preavviso.",
 ];
@@ -63,11 +64,12 @@ const passi = [
 const faq = [
   {
     domanda: "Quanto costa?",
-    risposta: "Dipende dall'agente e dalla formula. Lo trovate nella stima scritta, con lo sconto di avvio già indicato.",
+    risposta: `Dipende dagli agenti e dalla formula: lo trovate nella stima scritta. Sconto sul costo di avvio: ${SCONTO_AVVIO_TESTO}.`,
   },
   {
     domanda: "Dove stanno i nostri dati?",
-    risposta: "In Unione Europea. Potete farci gestire il server oppure tenerlo voi.",
+    risposta:
+      "Il server è in Unione Europea in tutte e due le formule. Se lo gestiamo noi, anche i modelli AI elaborano in UE. Se lo ospitate voi, i modelli AI usano la vostra chiave e fornitore e regione li scegliete voi.",
   },
   {
     domanda: "L'agente decide da solo?",
@@ -84,7 +86,7 @@ const faq = [
   },
   {
     domanda: "Possiamo avere più di un agente?",
-    risposta: "Per i cinque posti ne costruiamo uno per azienda. Gli altri si aggiungono dopo, alle condizioni normali.",
+    risposta: `Sì: potete prenderne uno, due o tutti e tre. Sconto sul costo di avvio: ${SCONTO_AVVIO_TESTO}.`,
   },
 ];
 
@@ -142,7 +144,7 @@ export default function OffertaPage() {
           title={`Volete essere una delle prime ${OFFERTA.posti} aziende?`}
         >
           <p className="max-w-2xl text-lg leading-relaxed text-text-1">
-            Costruiamo un agente AI per cinque piccole aziende, a condizioni riservate. In cambio vi chiediamo di poter
+            Costruiamo agenti AI per cinque piccole aziende, a condizioni riservate. In cambio vi chiediamo di poter
             raccontare com&apos;è andata, con i numeri veri.
           </p>
           <div className="mt-8">

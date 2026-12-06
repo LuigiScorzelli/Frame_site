@@ -113,7 +113,7 @@ export default function ModuloCandidatura() {
           <input id="cand-sito" type="url" inputMode="url" autoComplete="url" value={campi.sito} onChange={set("sito")} placeholder="https://" className={`${input} h-11 border-border`} />
         </div>
         <div>
-          <label htmlFor="cand-agente" className={etichetta}>QUALE AGENTE VI INTERESSA *</label>
+          <label htmlFor="cand-agente" className={etichetta}>QUALI AGENTI VI INTERESSANO *</label>
           <select id="cand-agente" value={campi.agente} onChange={set("agente")} className={`${input} h-11 ${bordo(errori.agente)}`} {...aria("agente")}>
             <option value="">Scegliete</option>
             {AGENTI_OFFERTA.map((a) => <option key={a.valore} value={a.valore}>{a.etichetta}</option>)}

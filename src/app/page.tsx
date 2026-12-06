@@ -68,7 +68,7 @@ export default function Home() {
                 Cerchiamo {OFFERTA.posti} aziende per i primi casi reali
               </h2>
               <p className="mt-6 max-w-3xl text-lg leading-relaxed text-text-1">
-                Costruiamo un agente per cinque aziende a condizioni riservate. In cambio vi chiediamo di poter
+                Costruiamo agenti AI per cinque aziende a condizioni riservate. In cambio vi chiediamo di poter
                 raccontare il vostro caso, con i numeri di prima e di dopo.
               </p>
               <div className="mt-8">

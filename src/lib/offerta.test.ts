@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { offertaAperta, validaCandidatura } from "./offerta";
+import { SCONTO_AVVIO_TESTO, offertaAperta, validaCandidatura } from "./offerta";
 
 const valida = {
   nome: "Mario Rossi",
@@ -27,7 +27,19 @@ describe("offertaAperta", () => {
   });
 });
 
+describe("sconto di avvio", () => {
+  it("states 5% for one or two agents and 20% for all three", () => {
+    expect(SCONTO_AVVIO_TESTO).toBe("5% con uno o due agenti, 20% con tutti e tre");
+  });
+});
+
 describe("validaCandidatura", () => {
+  it.each(["due", "tutti"])("accepts the multi-agent choice %s", (agente) => {
+    const r = validaCandidatura({ ...valida, agente });
+    expect(r.ok).toBe(true);
+    if (r.ok) expect(r.dati.agente).toBe(agente);
+  });
+
   it("accepts a complete application and normalises the email", () => {
     const r = validaCandidatura(valida);
     expect(r.ok).toBe(true);
